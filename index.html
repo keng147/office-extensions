@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Офисные расширения для Chrome и Яндекс Браузера</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 32px;
+      line-height: 1.2;
+    }
+    .lead {
+      max-width: 680px;
+      margin: 0 auto;
+      color: #475569;
+      font-size: 16px;
+    }
+    .notice {
+      margin: 24px auto 32px;
+      max-width: 760px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: #1e3a8a;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .card.bundle {
+      border: 2px solid #059669;
+      background: #f0fdf4;
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: #475569;
+    }
+    .price {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .price span {
+      font-size: 13px;
+      font-weight: 500;
+      color: #64748b;
+    }
+    .btn {
+      display: block;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .card.bundle .btn {
+      background: #059669;
+    }
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+    }
+    footer a {
+      color: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="badge">100% локально на вашем ПК · 7 дней Pro бесплатно без карты</div>
+      <h1>Три легких расширения для ежедневной работы в браузере</h1>
+      <p class="lead">
+        Работают в Google Chrome, Яндекс Браузере, Opera и Edge. Ваши договоры, сканы и скриншоты никуда не загружаются.
+        Оплата разово навсегда без автосписаний и зарубежных карт.
+      </p>
+      <div class="notice">
+        <strong>Статус запуска:</strong> внутри каждого расширения уже автоматически активируются 7 дней полного Pro без привязки карты.
+        Прямая оплата по СБП и картам МИР с чеком подключается сразу после завершения регистрации ИП.
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div>
+          <h2>1. Локальный PDF</h2>
+          <p>Склейка PDF и фото, поворот, удаление страниц, сжатие под Госуслуги и ЭДО, нумерация и наложение штампа PNG.</p>
+        </div>
+        <div>
+          <div class="price">249 ₽ <span>навсегда</span></div>
+          <a class="btn" href="#checkout-pdf">Оформить ключ (СБП / МИР)</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>2. Офлайн-OCR реквизитов</h2>
+          <p>Копирование русского и английского текста с картинок, сканов и видео на паузе + автопоиск ИНН, КПП, БИК и счетов.</p>
+        </div>
+        <div>
+          <div class="price">249 ₽ <span>навсегда</span></div>
+          <a class="btn" href="#checkout-ocr">Оформить ключ (СБП / МИР)</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>3. Автосборщик инструкций</h2>
+          <p>Локальный аналог Scribe: кликаете по сайту и получаете пошаговый гайд со скриншотами, блюром и экспортом в PDF и Word.</p>
+        </div>
+        <div>
+          <div class="price">490 ₽ <span>навсегда</span></div>
+          <a class="btn" href="#checkout-steps">Оформить ключ (СБП / МИР)</a>
+        </div>
+      </article>
+
+      <article class="card bundle">
+        <div>
+          <h2>Набор 3-в-1 (Выгода 30%)</h2>
+          <p>Один вечный лицензионный ключ, который сразу открывает Pro во всех трех расширениях без подписок и ограничений.</p>
+        </div>
+        <div>
+          <div class="price">690 ₽ <span>навсегда за все 3</span></div>
+          <a class="btn" href="#checkout-bundle">Взять все 3 плагина сразу</a>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <p>
+        <a href="./privacy.html">Политика конфиденциальности (Privacy Policy)</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
