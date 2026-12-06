@@ -20,7 +20,7 @@
     }
     .hero {
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
     .badge {
       display: inline-block;
@@ -44,7 +44,7 @@
       font-size: 16px;
     }
     .notice {
-      margin: 24px auto 32px;
+      margin: 22px auto 0;
       max-width: 760px;
       background: #eff6ff;
       border: 1px solid #bfdbfe;
@@ -85,11 +85,17 @@
       font-size: 26px;
       font-weight: 800;
       color: #0f172a;
+      margin-bottom: 10px;
     }
     .price span {
       font-size: 13px;
       font-weight: 500;
       color: #64748b;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
     .btn {
       display: block;
@@ -102,11 +108,59 @@
       font-weight: 700;
       font-size: 14px;
     }
+    .btn-install {
+      background: #2563eb;
+    }
+    .btn-install:hover {
+      background: #1d4ed8;
+    }
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      font-weight: 600;
+    }
+    .btn-muted {
+      background: #e2e8f0;
+      color: #475569;
+      cursor: default;
+    }
     .card.bundle .btn {
       background: #059669;
     }
+    .checkout-box {
+      margin-top: 32px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 22px 24px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .checkout-box.highlight {
+      border-color: #059669;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
+    }
+    .checkout-box h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+    .checkout-box p {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: #334155;
+    }
+    .selected-tariff {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #ecfdf5;
+      color: #065f46;
+      font-weight: 700;
+      font-size: 14px;
+    }
     footer {
-      margin-top: 40px;
+      margin-top: 36px;
       text-align: center;
       font-size: 13px;
       color: #64748b;
@@ -126,8 +180,7 @@
         Оплата разово навсегда без автосписаний и зарубежных карт.
       </p>
       <div class="notice">
-        <strong>Статус запуска:</strong> внутри каждого расширения уже автоматически активируются 7 дней полного Pro без привязки карты.
-        Прямая оплата по СБП и картам МИР с чеком подключается сразу после завершения регистрации ИП.
+        <strong>Уже в магазине Chrome:</strong> PDF и OCR доступны по прямым ссылкам ниже (устанавливаются в 1 клик в Chrome, Яндекс Браузере и Edge). Внутри каждого расширения сразу включаются 7 дней полного Pro без карты.
       </div>
     </section>
 
@@ -139,7 +192,10 @@
         </div>
         <div>
           <div class="price">249 ₽ <span>навсегда</span></div>
-          <a class="btn" href="#checkout-pdf">Оформить ключ (СБП / МИР)</a>
+          <div class="actions">
+            <a class="btn btn-install" href="https://chromewebstore.google.com/detail/djmjdcjcjkmnijmpipjmikdkobcbbpde" target="_blank" rel="noopener">Установить бесплатно (Chrome / Яндекс / Edge)</a>
+            <a class="btn btn-secondary" href="#checkout" data-product="pdf">Вечный Pro: 249 ₽ (СБП / МИР)</a>
+          </div>
         </div>
       </article>
 
@@ -150,7 +206,10 @@
         </div>
         <div>
           <div class="price">249 ₽ <span>навсегда</span></div>
-          <a class="btn" href="#checkout-ocr">Оформить ключ (СБП / МИР)</a>
+          <div class="actions">
+            <a class="btn btn-install" href="https://chromewebstore.google.com/detail/kmhdbepplopgipmngepmofpfaijooohf" target="_blank" rel="noopener">Установить бесплатно (Chrome / Яндекс / Edge)</a>
+            <a class="btn btn-secondary" href="#checkout" data-product="ocr">Вечный Pro: 249 ₽ (СБП / МИР)</a>
+          </div>
         </div>
       </article>
 
@@ -161,7 +220,10 @@
         </div>
         <div>
           <div class="price">490 ₽ <span>навсегда</span></div>
-          <a class="btn" href="#checkout-steps">Оформить ключ (СБП / МИР)</a>
+          <div class="actions">
+            <span class="btn btn-muted">Проходит модерацию в каталогах</span>
+            <a class="btn btn-secondary" href="#checkout" data-product="steps">Вечный Pro: 490 ₽ (скоро в сторах)</a>
+          </div>
         </div>
       </article>
 
@@ -172,9 +234,22 @@
         </div>
         <div>
           <div class="price">690 ₽ <span>навсегда за все 3</span></div>
-          <a class="btn" href="#checkout-bundle">Взять все 3 плагина сразу</a>
+          <div class="actions">
+            <a class="btn" href="#checkout" data-product="bundle">Оформить набор 3-в-1 (690 ₽)</a>
+          </div>
         </div>
       </article>
+    </section>
+
+    <section id="checkout" class="checkout-box">
+      <h2>Как получить вечный ключ Pro</h2>
+      <div id="selected-tariff" class="selected-tariff" hidden></div>
+      <p>
+        При установке из магазина у вас сразу работают <strong>7 дней полного Pro-режима</strong> без привязки карты и без регистрации. После 7-го дня базовые функции остаются бесплатными навсегда.
+      </p>
+      <p>
+        Автоматическая выдача вечных ключей <code>RUOF1</code> по СБП и картам МИР с чеком включится прямо на этой странице сразу после завершения регистрации ИП на этой неделе.
+      </p>
     </section>
 
     <footer>
@@ -183,5 +258,37 @@
       </p>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var labels = {
+        pdf: 'Выбранный тариф: Локальный PDF (249 ₽ навсегда)',
+        ocr: 'Выбранный тариф: Офлайн-OCR реквизитов (249 ₽ навсегда)',
+        steps: 'Выбранный тариф: Автосборщик инструкций (490 ₽ навсегда)',
+        bundle: 'Выбранный тариф: Набор 3-в-1 (690 ₽ навсегда за все 3 плагина)'
+      };
+      var box = document.getElementById('checkout');
+      var badge = document.getElementById('selected-tariff');
+
+      function showProduct(code, shouldScroll) {
+        if (!code || !labels[code]) return;
+        badge.textContent = labels[code];
+        badge.hidden = false;
+        box.classList.add('highlight');
+        if (shouldScroll) {
+          box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      showProduct(params.get('product'), true);
+
+      document.querySelectorAll('[data-product]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          showProduct(el.getAttribute('data-product'), false);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
